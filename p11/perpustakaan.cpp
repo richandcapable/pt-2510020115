@@ -1,5 +1,3 @@
-// Perpustakaan Mini - Pertemuan 11 (perancangan top-down)
-// Rancangan lengkap ada di rancangan.md. Program ini mengikuti bagan hierarkinya.
 #include <iomanip>
 #include <iostream>
 #include <sstream>
@@ -7,9 +5,8 @@
 
 using namespace std;
 
-const int MAKS_BUKU = 20; // daya tampung larik
+const int MAKS_BUKU = 20; 
 
-// ---------- Prototipe (persis sesuai tabel fungsi) ----------
 int bacaBulat(const string& label, int bawah, int atas);
 string bacaTeks(const string& label);
 void tampilkanDaftar(const string judul[], const string pengarang[], const bool tersedia[],
@@ -59,8 +56,6 @@ int main() {
     return 0;
 }
 
-// Membaca satu bilangan bulat dalam rentang bawah..atas; mengulang sampai masukan sah.
-// Jika masukan habis (Ctrl+D / berkas habis) mengembalikan bawah (0 = batal/selesai).
 int bacaBulat(const string& label, int bawah, int atas) {
     while (true) {
         cout << label << ": ";
@@ -78,7 +73,6 @@ int bacaBulat(const string& label, int bawah, int atas) {
     }
 }
 
-// Membaca satu baris teks yang tidak kosong; mengembalikan "" bila masukan habis.
 string bacaTeks(const string& label) {
     while (true) {
         cout << label << ": ";
@@ -93,7 +87,6 @@ string bacaTeks(const string& label) {
     }
 }
 
-// Mencetak daftar buku bernomor beserta status tiap buku (jumlah tersedia di baris akhir).
 void tampilkanDaftar(const string judul[], const string pengarang[], const bool tersedia[],
                      const string peminjam[], int jumlah) {
     cout << "\n" << left << setw(4) << "No" << setw(20) << "Judul" << setw(20) << "Pengarang"
@@ -111,7 +104,6 @@ void tampilkanDaftar(const string judul[], const string pengarang[], const bool 
     cout << "Tersedia: " << ada << " dari " << jumlah << " buku\n";
 }
 
-// Satu peminjaman: pilih nomor buku yang tersedia, isi nama peminjam, tandai tidak tersedia.
 void pinjamBuku(const string judul[], const string pengarang[], bool tersedia[],
                 string peminjam[], int jumlah) {
     tampilkanDaftar(judul, pengarang, tersedia, peminjam, jumlah);
@@ -119,7 +111,7 @@ void pinjamBuku(const string judul[], const string pengarang[], bool tersedia[],
     if (nomor == 0) {
         return;
     }
-    int i = nomor - 1; // nomor buku 1..jumlah, indeks 0..jumlah-1
+    int i = nomor - 1; 
     if (!tersedia[i]) {
         cout << "Maaf, \"" << judul[i] << "\" sedang dipinjam " << peminjam[i] << ".\n";
         return;
@@ -133,7 +125,7 @@ void pinjamBuku(const string judul[], const string pengarang[], bool tersedia[],
     cout << "\"" << judul[i] << "\" dipinjam oleh " << nama << ".\n";
 }
 
-// Satu pengembalian: pilih nomor buku yang sedang dipinjam, lalu tandai tersedia kembali.
+
 void kembalikanBuku(const string judul[], const string pengarang[], bool tersedia[],
                     string peminjam[], int jumlah) {
     tampilkanDaftar(judul, pengarang, tersedia, peminjam, jumlah);
@@ -151,7 +143,7 @@ void kembalikanBuku(const string judul[], const string pengarang[], bool tersedi
     peminjam[i] = "";
 }
 
-// Mencetak buku yang judulnya memuat kata kunci yang diketik pengguna.
+
 void cariJudul(const string judul[], const string pengarang[], const bool tersedia[],
                const string peminjam[], int jumlah) {
     string kata = bacaTeks("Kata kunci judul");
@@ -171,7 +163,6 @@ void cariJudul(const string judul[], const string pengarang[], const bool tersed
     }
 }
 
-// Menjawab apakah teks memuat kata, tanpa membedakan huruf besar dan kecil.
 bool memuatKata(const string& teks, const string& kata) {
     string t = teks;
     string k = kata;
@@ -182,4 +173,5 @@ bool memuatKata(const string& teks, const string& kata) {
         c = static_cast<char>(tolower(static_cast<unsigned char>(c)));
     }
     return t.find(k) != string::npos;
+
 }
